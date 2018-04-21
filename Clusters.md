@@ -52,8 +52,13 @@ if (cluster.isMaster) {
             res.json({});
         });
     app.listen(port, function () {
-        console.log("cluster started on port " + port + " | worker => " + cluster.worker.id);
+        console.log("cluster started on port " + port
+            + " | worker => " + cluster.worker.id);
     });
 }
-
 ```
+ 
+Notice `server()` method is called on master and client methods are used on slaves.
+ 
+### Launch
+Small databases (probably your dev environment) load in seconds but big databases will take much more time. Consider control if databases are ready before start processing requests.
