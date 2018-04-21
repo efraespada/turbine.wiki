@@ -1,4 +1,3 @@
-# Benchmark
 Results of 3 common actions:
 
 `get` actions looks for an object on the given path.
@@ -32,6 +31,6 @@ It will return all users named "Mark".
 
 |Times | x1000 |
 |---|---|
-| GET  | 1.583 s.
-| QUERY  | 1.907 s.
-| POST  | 33.521 s.
+| GET  | 1.5 s.
+| QUERY  | 1.9 s.
+| POST  | 33.5 s.
