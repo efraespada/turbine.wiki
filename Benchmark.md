@@ -29,8 +29,8 @@ It will return all users named "Mark".
 
 - Database size: ~15 MB
 
-|Times | x1000 |
-|---|---|
-| GET  | 1.5 s.
-| QUERY  | 1.9 s.
-| POST  | 33.5 s.
+|Times | x 10 | x 100 | x 1000 | x 10000 |
+|---|---|---|---|---|
+| GET  | 49 ms. | 0.1 s. | 1.5 s. | 17.6 s.
+| QUERY  | 18 ms. | 0.1 s. | 1.9 s. | 37.5 s.
+| POST  | 731 ms. | 3.4 s. | 33.5 s. | 285.5 s.
