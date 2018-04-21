@@ -4,12 +4,13 @@ npm install @efraespada/turbine --save
 [Dependencies](https://github.com/efraespada/turbine/network/dependencies) used.
 
 #### Initialization
+Define the list of databases to manage in `databases` index.
 ```javascript
 const Turbine = require('@efraespada/turbine');
 let turbine = new Turbine({
     "turbine_port": 4004,
     "turbine_ip": "http://localhost",
-    "db_name": "database",
+    "databases": ["database"],
     "debug": true
 });
 
