@@ -11,3 +11,5 @@
 [5. Workflow](https://github.com/efraespada/turbine/wiki/Workflow)
 
 [6. Benchmark](https://github.com/efraespada/turbine/wiki/Benchmark)
+
+[6. Progress and changes](https://github.com/efraespada/turbine/wiki/Progress-and-changes)
