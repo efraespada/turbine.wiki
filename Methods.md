@@ -17,10 +17,6 @@ started on 4005 (15.749 secs)
         "userA": {
             "name": "John",
             "age": 1
-        },
-        "userB": {
-            "name": "Matt",
-            "age": 75
         }
     }
 }
