@@ -68,7 +68,7 @@ turbine.query("databaseA", "/users/*", { name: "Matt J." }).then(function(users)
 ```javascript
 turbine.query("databaseA", "/users/*", 
     {
-        name: "Matt"
+        name: "Matt J."
     },
     {
         age: 0
@@ -76,9 +76,11 @@ turbine.query("databaseA", "/users/*",
 ).then(function(users) {
         for (let user in users) {
         /*
-            {
-                "age": 79
-            }
+            [
+                {
+                    "age": 79
+                }
+            ]
         */
             console.log(JSON.stringify(users[user]))
         }
