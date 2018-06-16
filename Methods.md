@@ -56,7 +56,7 @@ turbine.post("databaseA", "/users/userB", newUser).then(function() {
 #### query
 Client method that looks for an object on the given path for the conditions passed.
 ```javascript
-turbine.query("databaseA", "/users/*", { name: "Matt" }).then(function(users) {
+turbine.query("databaseA", "/users/*", { name: "Matt J." }).then(function(users) {
     for (let user in users) {
         console.log(JSON.stringify(users[user]))
     }
