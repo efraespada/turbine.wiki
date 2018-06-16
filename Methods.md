@@ -30,7 +30,7 @@ Once Turbine is started, you can use client methods.
 #### get
 Client method that looks for an object on the given path.
 ```javascript
-turbine.get("databaseA", "/users/usera").then(function(user) {
+turbine.get("databaseA", "/users/userA").then(function(user) {
    /*
         {
             "name": "John",
@@ -43,11 +43,15 @@ turbine.get("databaseA", "/users/usera").then(function(user) {
 #### post
 Client method that updates or removes an object on the given path passing another object or null.
 ```javascript
+let newUser = {
+    name: "Matt J.",
+    age: 79
+}
 turbine.post("databaseA", "/users/userB", newUser).then(function() {
    /*
         {
-            "name": "Matt",
-            "age": 75
+            "name": "Matt J.",
+            "age": 79
         }
    */
     console.log("stored")
@@ -77,7 +81,7 @@ turbine.query("databaseA", "/users/*",
         for (let user in users) {
         /*
             {
-                "age": 75
+                "age": 79
             }
         */
             console.log(JSON.stringify(users[user]))
