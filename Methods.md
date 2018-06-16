@@ -22,23 +22,24 @@ Once Turbine is started, you can use client methods.
 #### get
 Client method that looks for an object on the given path.
 ```javascript
-turbine.get("/users/usersA").then(function(user) {
+turbine.get("databaseA", "/users/usersA").then(function(user) {
     console.log(JSON.stringify(user))
-}
+});
 ```
 #### post
 Client method that updates or removes an object on the given path passing another object or null.
 ```javascript
-turbine.post("/users/usersB", newUser).then(function() {
+turbine.post("databaseB", "/users/usersB", newUser).then(function() {
     console.log("stored")
-}
+});
 ```
 #### query
 Client method that looks for an object on the given path for the conditions passed.
 ```javascript
-turbine.query("/users/*", { name: "Matt" }).then(function(users) {
+turbine.query("databaseA", "/users/*", { name: "Matt" }).then(function(users) {
     for (let user in users) {
         console.log(JSON.stringify(users[user]))
     }
 });
 ```
+
