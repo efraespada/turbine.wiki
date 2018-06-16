@@ -39,11 +39,11 @@ if (cluster.isMaster) {
     app.route('/')
         // turbine server has been started, start managing data
         .get(async function (req, res) {
-            if (req.body.query !== undefined) {
-                let object = await turbine.query(req.body.path, req.body.query);
+            if (req.query.query !== undefined) {
+                let object = await turbine.query(req.query.path, req.query.query);
                 res.json(object);
             } else {
-                let object = await turbine.get(req.body.path);
+                let object = await turbine.get(req.query.path);
                 res.json(object);
             }
         })
