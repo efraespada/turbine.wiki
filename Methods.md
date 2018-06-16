@@ -6,30 +6,50 @@ Starts Turbine server on a different process. This should be called first when y
 turbine.server();
 ```
 ```bash
-╭───────────────────╮
-│                   │
-│                   │
-│      turbine      │
-│                   │
-│                   │
-╰───────────────────╯
 starting ..
 Indexed 22793.
 started on 4005 (15.749 secs)
 0 op/sec
 ```
+```json
+{
+    "users": {
+        "userA": {
+            "name": "John",
+            "age": 1
+        },
+        "userB": {
+            "name": "Matt",
+            "age": 75
+        }
+    }
+}
+
+```
 Once Turbine is started, you can use client methods.
 #### get
 Client method that looks for an object on the given path.
 ```javascript
-turbine.get("databaseA", "/users/usersA").then(function(user) {
+turbine.get("databaseA", "/users/usera").then(function(user) {
+   /*
+        {
+            "name": "John",
+            "age": 1
+        }
+   */
     console.log(JSON.stringify(user))
 });
 ```
 #### post
 Client method that updates or removes an object on the given path passing another object or null.
 ```javascript
-turbine.post("databaseB", "/users/usersB", newUser).then(function() {
+turbine.post("databaseA", "/users/userB", newUser).then(function() {
+   /*
+        {
+            "name": "Matt",
+            "age": 75
+        }
+   */
     console.log("stored")
 });
 ```
@@ -43,3 +63,25 @@ turbine.query("databaseA", "/users/*", { name: "Matt" }).then(function(users) {
 });
 ```
 
+#### Masks
+`get` and `query` methods have an additional parameter for result mutating.
+```javascript
+turbine.query("databaseA", "/users/*", 
+    {
+        name: "Matt"
+    },
+    {
+        age: 0
+    }
+).then(function(users) {
+        for (let user in users) {
+        /*
+            {
+                "age": 75
+            }
+        */
+            console.log(JSON.stringify(users[user]))
+        }
+    }
+);
+```
