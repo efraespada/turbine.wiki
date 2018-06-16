@@ -58,6 +58,14 @@ Client method that looks for an object on the given path for the conditions pass
 ```javascript
 turbine.query("databaseA", "/users/*", { name: "Matt J." }).then(function(users) {
     for (let user in users) {
+        /*
+            [
+                {
+                    "name": "Matt J."
+                    "age": 79
+                }
+            ]
+        */
         console.log(JSON.stringify(users[user]))
     }
 });
