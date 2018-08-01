@@ -95,3 +95,15 @@ turbine.query("databaseA", "/users/*",
     }
 );
 ```
+Masks
+```json
+{
+    "age": 0,        masks the name as string
+    "device": {},    masks everything inside object
+    "members": {     masks only the rol field of subitems
+        "*": {
+	    "rol": ""
+	}
+    }
+}
+```
