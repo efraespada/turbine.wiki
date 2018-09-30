@@ -16,4 +16,7 @@ let turbine = new Turbine({
 
 turbine.server();
 ```
-Once Turbine is started, `data` folder is created for manage and store data. This package contains server and client methods. For external node processes install and implement Turbine for use [client methods](https://github.com/efraespada/turbine/wiki/Methods).
+Once Turbine is started, `data` folder is created to manage and store data. This package contains server and client methods. For external node processes install and implement Turbine for use [client methods](https://github.com/efraespada/turbine/wiki/Methods).
+
+### Kill Blocked Processes
+sudo kill `sudo lsof -t -i:4006`
